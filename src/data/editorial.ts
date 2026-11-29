@@ -15,7 +15,9 @@ export type EditorialGroup = {
 }
 
 const visual = (name: string) => `editorial/visual/${name}.webp`
-const exhibition = (name: string) => `editorial/exhibition/${name}.webp`
+const exhibition = (name: string) => name.startsWith('venue-people-')
+  ? `https://ivh2myb7jpfuk.ok.kimi.link/editorial/exhibition/${name}.webp`
+  : `editorial/exhibition/${name}.webp`
 const derivative = (name: string) => `editorial/derivatives/${name}.webp`
 
 export const VISUAL_GROUPS: EditorialGroup[] = [
@@ -62,10 +64,29 @@ export const UNIT_ITEMS: EditorialItem[] = [
   ['H', '颜色板块展具', 'COLOR DISPLAY', 'H-color'],
 ].map(([id, title, en, name]) => ({ id, title, en, src: exhibition(name), span: 3, height: 440 }))
 
-export const VENUE_ITEMS: EditorialItem[] = [1, 2, 3, 4].map((number) => ({
-  id: `V${number}`,
-  title: `场馆渲染 ${number}`,
-  en: `VENUE RENDERING 0${number}`,
+export const VENUE_A_ITEMS: EditorialItem[] = [
+  {
+    id: 'VA00',
+    title: '场馆渲染 A · 总览',
+    en: 'VENUE RENDERING A / OVERVIEW',
+    src: exhibition('venue-people-overview'),
+    span: 12,
+    height: 560,
+  },
+  ...[1, 2, 3, 4, 5, 6].map((number): EditorialItem => ({
+    id: `VA0${number}`,
+    title: `场馆渲染 A · 0${number}`,
+    en: `VENUE RENDERING A / 0${number}`,
+    src: exhibition(`venue-people-0${number}`),
+    span: 6,
+    height: 420,
+  })),
+]
+
+export const VENUE_B_ITEMS: EditorialItem[] = [1, 2, 3, 4].map((number) => ({
+  id: `VB0${number}`,
+  title: `场馆渲染 B · 0${number}`,
+  en: `VENUE RENDERING B / 0${number}`,
   src: exhibition(`venue-0${number}`),
   span: 6,
   height: 420,

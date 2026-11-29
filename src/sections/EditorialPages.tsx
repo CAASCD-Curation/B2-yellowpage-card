@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  DERIVATIVE_GROUPS, UNIT_ITEMS, VENUE_ITEMS, VISUAL_GROUPS,
+  DERIVATIVE_GROUPS, UNIT_ITEMS, VENUE_A_ITEMS, VENUE_B_ITEMS, VISUAL_GROUPS,
   type EditorialGroup, type EditorialItem,
 } from '@/data/editorial'
 
@@ -96,20 +96,21 @@ export default function EditorialPage({ page }: { page: 'about' | 'derivatives' 
   }
 
   return (
-    <main className="editorial-page" aria-label={page === 'about' ? 'ABOUT US 主视觉与展览' : 'DERIVATIVES 展览物料'}>
+    <main className="editorial-page" aria-label={page === 'about' ? 'ABOUT US 展览与主视觉' : 'DERIVATIVES 展览物料'}>
       <div className="editorial-page-label">
         <span>{page === 'about' ? 'ABOUT US' : 'DERIVATIVES'}</span>
-        <span>{page === 'about' ? '主视觉 / 展览' : '展览应用与物料'}</span>
-        <span>{page === 'about' ? 'P01—P10 · A—H · V01—V04' : 'D01—D17'}</span>
+        <span>{page === 'about' ? '展览 / 主视觉' : '展览应用与物料'}</span>
+        <span>{page === 'about' ? 'A—H · VA00—VA06 · VB01—VB04 · P01—P10' : 'D01—D17'}</span>
       </div>
 
       {page === 'about' ? (
         <>
-          <MajorHeading index="01" zh="主视觉" en="MAIN VISUAL" />
-          {VISUAL_GROUPS.map((group) => <GroupSection key={group.id} group={group} onOpen={open} />)}
-          <MajorHeading index="02" zh="展览" en="EXHIBITION" />
+          <MajorHeading index="01" zh="展览" en="EXHIBITION" />
           <GroupSection group={{ id: 'A—H', title: '单体', en: 'INDIVIDUAL DISPLAY UNITS', items: UNIT_ITEMS }} onOpen={open} />
-          <GroupSection group={{ id: 'V', title: '场馆', en: 'VENUE / 01—04', items: VENUE_ITEMS }} onOpen={open} />
+          <GroupSection group={{ id: 'VA', title: '场馆渲染 A', en: 'VENUE RENDERING A / 00—06', items: VENUE_A_ITEMS }} onOpen={open} />
+          <GroupSection group={{ id: 'VB', title: '场馆渲染 B', en: 'VENUE RENDERING B / 01—04', items: VENUE_B_ITEMS }} onOpen={open} />
+          <MajorHeading index="02" zh="主视觉" en="MAIN VISUAL" />
+          {VISUAL_GROUPS.map((group) => <GroupSection key={group.id} group={group} onOpen={open} />)}
         </>
       ) : (
         <>
