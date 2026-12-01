@@ -330,6 +330,9 @@
   .editorial-group-head { grid-template-columns: 60px 1fr; }
   .editorial-group-head p { display: none; }
 }
+.kimi-brand-container {
+  display: none !important;
+}
 .editorial-lightbox {
   position: fixed;
   inset: 0;

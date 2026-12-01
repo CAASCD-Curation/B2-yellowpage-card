@@ -15,9 +15,7 @@ export type EditorialGroup = {
 }
 
 const visual = (name: string) => `editorial/visual/${name}.webp`
-const exhibition = (name: string) => name.startsWith('venue-people-')
-  ? `https://ivh2myb7jpfuk.ok.kimi.link/editorial/exhibition/${name}.webp`
-  : `editorial/exhibition/${name}.webp`
+const exhibition = (name: string) => `editorial/exhibition/${name}.webp`
 const derivative = (name: string) => `editorial/derivatives/${name}.webp`
 
 export const VISUAL_GROUPS: EditorialGroup[] = [
